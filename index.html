@@ -1,43 +1,34 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tayakorn Srisoem — Full Stack / Technical Lead</title>
-  <!-- Google Fonts: Noto Sans Thai -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#f7f9fc;
-      --ink:#1f2a44;
-      --muted:#5c6b86;
-      --line:#e6eaf2;
-      --brand:#3876f6;
-      --panel:#ffffff;
-      --chip:#eef3ff;
-      --btn:#274fd5;
-      --btnTxt:#fff;
+      --bg:#f7f9fc; --ink:#1f2a44; --muted:#5c6b86; --line:#e6eaf2; --brand:#3876f6;
+      --panel:#ffffff; --pill:#eef3ff; --pill-border:#d7e3ff; --good:#1e9e59;
+      --btn:#274fd5; --btnTxt:#fff; --accent:#1f48c9;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{
-      margin:0; background:var(--bg); color:var(--ink);
+    body{margin:0; background:var(--bg); color:var(--ink);
       font-family:"Noto Sans Thai", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
-      line-height:1.75; font-size:16px;
-    }
+      line-height:1.75; font-size:16px;}
     .header{max-width:1100px; margin:0 auto; padding:28px 18px 6px;}
     .title{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
     .avatar{width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg,#4f8bff,#7fd0ff); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; letter-spacing:.02em; box-shadow:0 6px 18px rgba(56,118,246,.25);}
     .name{font-size:clamp(22px,3.6vw,36px); margin:0}
     .subtitle{margin:.1rem 0 0; color:var(--muted); font-weight:500}
-    .contact{margin:.3rem 0 0; color:var(--muted); font-size:14px}
+    .contact{margin:.3rem 0 0; color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:10px}
     .contact a{color:var(--brand); text-decoration:none}
-    .actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
-    .btn{background:#274fd5; color:#fff; border:none; padding:8px 12px; border-radius:10px; font-weight:600}
-    .btn.alt{background:#e9efff; color:#274fd5}
-    .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--ink); text-decoration:none; display:inline-block}
+    .contact .item{display:inline-flex; gap:6px; align-items:center; background:#fff; border:1px solid var(--line); padding:6px 10px; border-radius:999px}
+    .actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; align-items:center}
+    .btn{background:var(--btn); color:var(--btnTxt); border:none; padding:10px 14px; border-radius:12px; font-weight:700; text-decoration:none; display:inline-flex; gap:8px; align-items:center}
+    .btn:hover{box-shadow:0 6px 18px rgba(39,79,213,.25)}
     .wrap{max-width:1100px; margin:0 auto; display:grid; gap:22px; grid-template-columns:1fr}
     @media(min-width:1080px){ .wrap{grid-template-columns: minmax(0,1fr) 280px} }
     .content{padding:10px 18px 32px}
@@ -48,189 +39,269 @@
     .toc a{display:block; padding:6px 8px; color:#5c6b86; text-decoration:none; border-radius:8px; margin:2px 0; font-size:14px}
     .toc a:hover{background:#eef3ff; color:#1f48c9}
     .toc a.active{background:#eef3ff; color:#1f48c9; font-weight:600}
-    section{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:16px}
-    section h2{margin:.2rem 0 .4rem; font-size:20px}
+    section{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin-bottom:16px; position:relative}
+    section h2{margin:.2rem 0 .6rem; font-size:22px; letter-spacing:.2px; display:flex; align-items:center; gap:10px}
+    section h2::before{content:""; display:inline-block; width:6px; height:22px; border-radius:4px; background:linear-gradient(180deg,var(--accent),#7aa7ff)}
     .grid2{display:grid; grid-template-columns:160px 1fr; gap:8px}
     .k{color:#5c6b86; font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin-top:6px}
-    .pill{display:inline-block; padding:6px 10px; margin:6px 6px 0 0; border-radius:999px; background:#eef3ff; color:#25407d; border:1px solid #d7e3ff; font-size:13px}
+    .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; margin:6px 6px 0 0; border-radius:999px; background:var(--pill); color:#25407d; border:1px solid var(--pill-border); font-size:13px}
+    .pill svg{width:14px; height:14px; display:inline-block}
     ul{margin:.2rem 0 .6rem 1.25rem}
     li{margin:.16rem 0}
-    .job{margin:.6rem 0 .3rem}
-    .job h3{margin:0; font-size:16px}
-    .job small{color:#5c6b86}
     .meta{color:#5c6b86}
-    .salary{font-weight:700}
     .topnav{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92); border-bottom:1px solid var(--line); display:flex; gap:8px; overflow:auto; padding:8px 10px}
     .topnav a{white-space:nowrap; text-decoration:none; color:#5c6b86; padding:6px 10px; border-radius:999px}
     .topnav a:hover{background:#eef3ff; color:#1f48c9}
     @media(min-width:1080px){ .topnav{display:none} }
+    /* Floating language switch */
+    .lang-fab{position:fixed; right:16px; top:16px; z-index:50; display:flex; background:#fff; border:1px solid var(--line); border-radius:999px; overflow:hidden; box-shadow:0 10px 20px rgba(31,42,68,.12)}
+    .lang-fab button{border:0; padding:8px 12px; background:transparent; cursor:pointer; color:var(--muted); font-weight:700}
+    .lang-fab button.active{background:#eef3ff; color:#1f48c9}
+    /* Continuous Timeline (outside company cards) */
+    .timeline{position:relative; padding-left:56px}
+    .timeline::before{content:""; position:absolute; left:28px; top:0; bottom:0; width:2px; background:var(--line)}
+    .company{position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:18px 0}
+    .company .marker{position:absolute; left:-34px; top:18px; width:16px; height:16px; background:#1f48c9; border:3px solid #dbe6ff; border-radius:50%; box-shadow:0 0 0 4px #eef3ff}
+    .company h3{margin:.2rem 0 .2rem; font-size:18px}
+    .company .meta-line{color:#5c6b86; font-size:14px; margin-bottom:.3rem}
+    .achv{border-left:3px solid var(--good); background:#eefaf3; padding:8px 12px; border-radius:8px; margin:.5rem 0 0}
+    /* Print */
+    @media print{ .sidebar, .topnav, .lang-fab { display:none !important } body{background:#fff} section{break-inside:avoid} }
+    /* Dark mode */
+    @media (prefers-color-scheme: dark){
+      :root{--bg:#0f1324; --ink:#e9ecff; --muted:#aeb3d6; --line:#2a3161; --panel:#121735; --pill:#19224a; --pill-border:#303f7d; --accent:#6aa1ff}
+      body{background:linear-gradient(180deg,#0c1022,#141a3e)}
+      .contact .item{background:#0f1534; border-color:#2a3161}
+      .toc, section, .company{background:#121735}
+      .lang-fab{background:#0f1534; border-color:#2a3161}
+      .company .marker{border-color:#25327a; box-shadow:0 0 0 4px #1a2458}
+    }
   </style>
 </head>
 <body>
+  <!-- floating language switch -->
+  <div class="lang-fab" aria-label="Language switch">
+    <button id="btnEN" class="active">EN</button>
+    <button id="btnTH">TH</button>
+  </div>
+
   <div class="topnav">
-    <a href="#overview">Overview</a>
-    <a href="#personal">Personal</a>
-    <a href="#skills">Skills</a>
-    <a href="#soft">Soft Skills</a>
-    <a href="#exp">Experience</a>
-    <a href="#salary">Salary</a>
+    <a id="nav-overview" href="#overview">Overview</a>
+    <a id="nav-personal" href="#personal">Personal</a>
+    <a id="nav-core" href="#core">Core Experiences</a>
+    <a id="nav-tech" href="#tech">Technical Skills</a>
+    <a id="nav-soft" href="#soft">Soft Skills</a>
+    <a id="nav-exp" href="#exp">Experience</a>
   </div>
 
   <div class="header" id="overview">
     <div class="title">
-      <div class="avatar" aria-hidden="true">TS</div>
       <div>
         <h1 class="name">Tayakorn Srisoem (Top)</h1>
         <p class="subtitle">Full Stack Developer / Technical Lead — Java · Angular · SQL/PLSQL · Oracle · CI/CD</p>
-        <p class="contact">
-          Email: <a href="mailto:tayakorn.srisurm@gmail.com">tayakorn.srisurm@gmail.com</a> ·
-          Tel: +66 65-354-1939 ·
-          GitHub: <a href="https://github.com/loxman" target="_blank">github.com/loxman</a> ·
-          LinkedIn: <a href="#" target="_blank">linkedin.com/in/your-profile</a>
-        </p>
+        <div class="contact">
+          <span class="item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.75A2.75 2.75 0 0 1 5.75 4h12.5A2.75 2.75 0 0 1 21 6.75v10.5A2.75 2.75 0 0 1 18.25 20H5.75A2.75 2.75 0 0 1 3 17.25V6.75Z" stroke="#1f48c9" stroke-width="1.5"/><path d="M4 7l8 6 8-6" stroke="#1f48c9" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <a href="mailto:tayakorn.srisurm@gmail.com">tayakorn.srisurm@gmail.com</a>
+          </span>
+          <span class="item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6.5 6.5L17 13l4 1.5v3A2.5 2.5 0 0 1 18.5 20 16.5 16.5 0 0 1 3 4.5 2.5 2.5 0 0 1 5.5 2h1Z" stroke="#1f48c9" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <a href="tel:+66653541939">+66 65-354-1939</a>
+          </span>
+          <span class="item">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="7" fill="#06C755"/><path d="M7.2 11h1.5v-3H7.2v3Zm2.6 0h1.5V8h-1.5v3Zm2.6 0H14V8h-1.6v3Zm2.7 0h1.9c.6 0 .9-.3.9-.8V9.8c0-.5-.3-.8-.9-.8H15v2ZM9 14.5ล-1.6 2.3c-.2.3.1.7.4.6l2.5-.9" fill="#fff"/></svg>
+            <a href="https://line.me/ti/p/~toploxman" target="_blank" rel="noopener">LINE: toploxman</a>
+          </span>
+          <span class="item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2C6.5 2 2 6.6 2 12.2c0 4.5 2.9 8.3 6.9 9.6.5.1.7-.2.7-.5v-2c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.5 1.1 3.1.8.1-.7.4-1.1.7-1.3-2.2-.3-4.5-1.2-4.5-5 0-1.1.4-2 1-2.8-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1 .8-.2 1.7-.4 2.5-.4s1.7.1 2.5.4c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.7.8 1 1.7 1 2.8 0 3.9-2.3 4.7-4.5 5 .4.3.8 1 .8 2.1v3.1c0 .3.2.6.7.5 4-1.3 6.9-5 6.9-9.6C22 6.6 17.5 2 12 2Z" fill="#1f48c9"/></svg>
+            <a href="https://github.com/loxman" target="_blank">github.com/loxman</a>
+          </span>
+          <span class="item">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5C0 2.12 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zm7 0h3.8v2h.1c.5-1 1.8-2.1 3.8-2.1 4.1 0 4.8 2.7 4.8 6.1V23h-4v-6.5c0-1.5 0-3.4-2.1-3.4-2.1 0-2.4 1.6-2.4 3.3V23h-4V8.5z" fill="#1f48c9"/></svg>
+            <a href="https://www.linkedin.com/in/tayakorn-srisoem-258b63135?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener">LinkedIn</a>
+          </span>
+        </div>
       </div>
     </div>
     <div class="actions">
-      <a class="btn alt" href="javascript:window.print()">พิมพ์เป็น PDF</a>
-      <a class="btn ghost" href="https://docs.github.com/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank">Deploy บน GitHub Pages</a>
+      <a class="btn" id="exportLink" href="README.md" target="_blank" title="Open README.md">Download PDF</a>
     </div>
   </div>
 
   <div class="wrap">
-    <main class="content">
+    <main class="content" id="resumeRoot">
       <section id="summary">
-        <h2>Overview</h2>
-        <p>
-          มืออาชีพสาย Full-stack & Technical Leadership มากกว่า 9 ปี สร้างและส่งมอบระบบองค์กร (WMS/Logistics, Communication Platform) 
-          ถนัด Java + Angular, ออกแบบฐานข้อมูล (Oracle SQL/PLSQL), วาง CI/CD และเอกสารประกอบ (User Manual, Technical Spec, Test Report).
-          มีประสบการณ์บูรณาการกระบวนการคลังสินค้าเข้ากับ ERP/SAP-like workflows ในระดับองค์กร.
+        <h2 id="h-overview">Overview</h2>
+        <p id="overview-en">
+          Highly motivated and results-oriented Technical Lead and Project Manager with 9+ years in software development. 
+          Proven ability to lead and inspire teams to deliver high-quality software on time. Expertise across SDLC—from planning and design to implementation and maintenance—with a strong background in Java, Spring Boot, SQL/PLSQL, Angular, CI/CD, and Agile.
+          Experienced integrating warehouse/logistics processes with ERP-like workflows at enterprise scale.
+        </p>
+        <p id="overview-th" style="display:none">
+          ผู้นำด้านเทคนิค (Technical Lead) และ Project Manager ที่มุ่งผลลัพธ์ มีประสบการณ์มากกว่า 9 ปีในงานพัฒนาซอฟต์แวร์
+          เชี่ยวชาญการนำทีมสู่การส่งมอบงานคุณภาพตามกำหนดเวลา ครอบคลุม SDLC ตั้งแต่การวางแผน ออกแบบ พัฒนา ไปจนถึงบำรุงรักษา
+          แข็งแรงด้าน Java, Spring Boot, SQL/PLSQL, Angular, CI/CD และ Agile
+          พร้อมประสบการณ์ผสานกระบวนการคลังสินค้า/โลจิสติกส์เข้ากับ ERP‑like workflows ในระดับองค์กร
         </p>
       </section>
 
       <section id="personal">
-        <h2>Personal Detail</h2>
+        <h2 id="h-personal">Personal Detail</h2>
         <div class="grid2">
-          <div class="k">Desired Job</div><div><b>Full Stack Developer / Technical Lead</b></div>
-          <div class="k">Experience</div><div>9 Years (2015–Present)</div>
-          <div class="k">Expected Salary</div><div class="salary">85,000 THB <span class="meta">(Negotiable)</span></div>
-          <div class="k">Location</div><div>Thailand</div>
-          <div class="k">Languages</div><div>Thai (Native), English (Basic Working Proficiency)</div>
+          <div class="k" id="k-desired">Desired Job</div><div><b>Full Stack Developer / Technical Lead</b></div>
+          <div class="k" id="k-exp">Experience</div><div>10 Years (2015–Present)</div>
+          <div class="k" id="k-loc">Location</div><div>Thailand</div>
+          <div class="k" id="k-lang">Languages</div><div>Thai (Native), English (Basic Working Proficiency)</div>
         </div>
       </section>
 
-      <section id="skills">
-        <h2>Core Experiences & Technical Skills</h2>
+      <section id="core">
+        <h2 id="h-core">Core Experiences</h2>
         <ul>
-          <li>Project Planning & Delivery Discipline · Agile/Scrum · CI/CD</li>
-          <li>Team Leadership, Mentoring & Collaboration</li>
-          <li>Problem Solving & Continuous Improvement</li>
-          <li>ERP/SAP-like workflow understanding for logistics/WMS integration</li>
+          <li data-en="Project Planning & Delivery Discipline · Agile/Scrum · CI/CD" data-th="การวางแผนโครงการและการส่งมอบ · Agile/Scrum · CI/CD">Project Planning & Delivery Discipline · Agile/Scrum · CI/CD</li>
+          <li data-en="Team Leadership, Mentoring & Collaboration" data-th="ภาวะผู้นำทีม การโค้ช และการทำงานร่วมกัน">Team Leadership, Mentoring & Collaboration</li>
+          <li data-en="Problem Solving & Continuous Improvement" data-th="การแก้ปัญหา และการพัฒนาอย่างต่อเนื่อง (Continuous Improvement)">Problem Solving & Continuous Improvement</li>
+          <li data-en="ERP/SAP-like workflow understanding for logistics/WMS integration" data-th="ความเข้าใจกระบวนงานแบบ ERP/SAP สำหรับการเชื่อมต่อ Logistics/WMS">ERP/SAP-like workflow understanding for logistics/WMS integration</li>
+          <li data-en="Documentation: User Manuals, Technical Specs, Test Reports" data-th="เอกสารประกอบ: User Manual, Technical Spec, Test Report">Documentation: User Manuals, Technical Specs, Test Reports</li>
         </ul>
-        <div>
-          <span class="pill">Java</span><span class="pill">Spring Boot</span><span class="pill">Spring MVC</span>
-          <span class="pill">Angular</span><span class="pill">TypeScript</span><span class="pill">JavaScript</span>
-          <span class="pill">SQL / PL/SQL</span><span class="pill">Oracle DB</span>
-          <span class="pill">Git</span><span class="pill">Jenkins</span><span class="pill">CI/CD</span>
-          <span class="pill">UML</span><span class="pill">Warehouse & Logistics Domain</span>
-          <span class="pill">Learning: Python (Automation)</span><span class="pill">Learning: Power Platform (Flow/Apps)</span>
+      </section>
+
+      <section id="tech">
+        <h2 id="h-tech">Technical Skills</h2>
+        <div id="tech-chips">
+          <!-- brand-color icon pills -->
+          <span class="pill" title="Java"><svg viewBox="0 0 48 48"><path fill="#EA2D2E" d="M20 35c-8 2-6 4 2 4 10 0 16-2 10-4-5 1-7 1-12 0z"/><path fill="#5382A1" d="M16 29c-6 2-5 3 2 3 8 0 12-1 8-3-4 1-5 1-10 0z"/><path fill="#EA2D2E" d="M26 22c3-2 5-4 4-6-1-3-5-2-6-1-2-1-5-2-6 1-1 2 1 4 4 6-6 3-8 8 4 10 12-2 10-7 4-10z"/></svg>Java</span>
+          <span class="pill" title="Spring Boot"><svg viewBox="0 0 48 48"><path fill="#6DB33F" d="M24 6 6 18v12l18 12 18-12V18z"/><circle cx="24" cy="24" r="6" fill="#fff"/></svg>Spring Boot</span>
+          <span class="pill" title="Angular"><svg viewBox="0 0 48 48"><path fill="#DD0031" d="M24 4 4 11l3 24 17 9 17-9 3-24z"/><path fill="#C3002F" d="M24 4v40l17-9 3-24z"/><path fill="#fff" d="M24 14 14 34h6l1-3h6l1 3h6L24 14zm2 11h-4l2-5 2 5z"/></svg>Angular</span>
+          <span class="pill" title="TypeScript"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#3178C6"/><path fill="#fff" d="M20 20h-6v3h3v11h4V23h3v-3h-4zM26 34c1 1 3 2 5 2 3 0 5-1 5-4 0-2-2-3-4-4l-2-1c-1 0-2-1-2-2s1-2 3-2 3 1 4 1l1-3c-1-1-3-2-5-2-4 0-6 2-6 5 0 2 1 4 4 5l2 1c1 0 2 1 2 2 0 1-1 2-3 2s-3-1-4-2l-1 3z"/></svg>TypeScript</span>
+          <span class="pill" title="JavaScript"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="6" fill="#F7DF1E"/><path d="M20 34c0 3-2 5-5 5-2 0-3-1-4-2l2-2c0 1 1 2 2 2s2-1 2-3V20h3v14zm6-9c0-4 2-6 6-6 3 0 5 1 6 3l-2 2c-1-1-2-2-4-2-2 0-3 1-3 3v7c0 2 1 3 3 3 2 0 3-1 4-2l2 2c-1 2-3 3-6 3-4 0-6-2-6-6v-6z" fill="#000"/></svg>JavaScript</span>
+          <span class="pill" title="Oracle DB"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="8" rx="4" fill="#F80000"/><rect x="6" y="20" width="36" height="8" rx="4" fill="#F80000"/><rect x="6" y="30" width="36" height="8" rx="4" fill="#F80000"/></svg>Oracle DB</span>
+          <span class="pill" title="SQL / PL/SQL"><svg viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="6" fill="#3B82F6"/><path d="M12 18h14M12 24h10M12 30h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>SQL / PL/SQL</span>
+          <span class="pill" title="Git"><svg viewBox="0 0 48 48"><path fill="#F05133" d="m8 24 16-16 16 16-16 16z"/><circle cx="24" cy="14" r="3" fill="#fff"/><circle cx="24" cy="24" r="3" fill="#fff"/><circle cx="24" cy="34" r="3" fill="#fff"/><path d="M24 17v7m0 3v7" stroke="#fff" stroke-width="2"/></svg>Git</span>
+          <span class="pill" title="Jenkins"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#D33833"/><circle cx="24" cy="20" r="7" fill="#F8E1D4"/><path d="M16 34c2-4 14-4 16 0" stroke="#F8E1D4" stroke-width="3" stroke-linecap="round"/></svg>Jenkins</span>
+          <span class="pill" title="CI/CD"><svg viewBox="0 0 48 48"><circle cx="16" cy="24" r="8" fill="#0EA5E9"/><circle cx="32" cy="24" r="8" fill="#10B981" opacity=".9"/><path d="M20 24h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>CI/CD</span>
+          <span class="pill" title="UML"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="12" height="8" rx="2" fill="#6366F1"/><rect x="30" y="10" width="12" height="8" rx="2" fill="#6366F1"/><rect x="18" y="30" width="12" height="8" rx="2" fill="#6366F1"/><path d="M12 18v6h24v-6" stroke="#6366F1" stroke-width="2"/></svg>UML</span>
+          <span class="pill" title="Warehouse & Logistics"><svg viewBox="0 0 48 48"><path fill="#FB923C" d="M8 20 24 10l16 10v18H8z"/><path d="M8 20l16 10 16-10" stroke="#F97316" stroke-width="2" fill="none"/></svg>Warehouse & Logistics</span>
+          <span class="pill" title="Python (Learning)"><svg viewBox="0 0 48 48"><path d="M24 6c7 0 7 4 7 4v6H17s-5 0-5 5 5 5 5 5h10v-4h-8" fill="#3776AB"/><path d="M24 42c-7 0-7-4-7-4v-6h14s5 0 5-5-5-5-5-5H21v4h8" fill="#FFD43B"/><circle cx="19" cy="12" r="2" fill="#fff"/><circle cx="29" cy="36" r="2" fill="#fff"/></svg>Python (Learning)</span>
+          <span class="pill" title="Power Platform (Learning)"><svg viewBox="0 0 48 48"><path d="M10 24 22 10a6 6 0 0 1 9 0l7 8a6 6 0 0 1 0 8l-7 8a6 6 0 0 1-9 0L10 24z" fill="#742774"/><path d="M18 24 26 16l6 8-6 8-8-8z" fill="#B256B2"/></svg>Power Platform (Learning)</span>
         </div>
       </section>
 
       <section id="soft">
-        <h2>Soft Skills</h2>
-        <div>
-          <span class="pill">Clear Communication</span>
-          <span class="pill">Cross-functional Collaboration</span>
-          <span class="pill">Time Management</span>
-          <span class="pill">Deadline Ownership</span>
-          <span class="pill">Teamwork</span>
-          <span class="pill">Cross-department Coordination</span>
-          <span class="pill">Stakeholder Alignment</span>
-          <span class="pill">Expectation Management</span>
-          <span class="pill">Team Building</span>
-          <span class="pill">Mentoring & Developer Growth</span>
+        <h2 id="h-soft">Soft Skills</h2>
+        <div id="soft-chips">
+          <span class="pill" data-en="Clear Communication" data-th="การสื่อสารที่ชัดเจน">Clear Communication</span>
+          <span class="pill" data-en="Cross-functional Collaboration" data-th="การทำงานร่วมกันข้ามฝ่าย">Cross-functional Collaboration</span>
+          <span class="pill" data-en="Time Management" data-th="การบริหารเวลา">Time Management</span>
+          <span class="pill" data-en="Deadline Ownership" data-th="ความรับผิดชอบต่อกำหนดส่ง">Deadline Ownership</span>
+          <span class="pill" data-en="Teamwork" data-th="การทำงานเป็นทีม">Teamwork</span>
+          <span class="pill" data-en="Cross-department Coordination" data-th="การประสานงานข้ามแผนก">Cross-department Coordination</span>
+          <span class="pill" data-en="Stakeholder Alignment" data-th="การจัดการผู้มีส่วนได้ส่วนเสีย">Stakeholder Alignment</span>
+          <span class="pill" data-en="Expectation Management" data-th="การจัดการความคาดหวัง">Expectation Management</span>
+          <span class="pill" data-en="Team Building" data-th="การสร้างทีม">Team Building</span>
+          <span class="pill" data-en="Mentoring & Developer Growth" data-th="การเป็นพี่เลี้ยงและพัฒนานักพัฒนา">Mentoring & Developer Growth</span>
         </div>
       </section>
 
       <section id="exp">
-        <h2>Professional Experiences</h2>
-        <div class="job">
-          <h3>Project Manager — 2023–Present</h3>
-          <small class="meta">Primesoft International Company Limited (Software House)</small>
-          <ul>
-            <li>Coordinate internal resources and third parties/vendors for the flawless execution of projects</li>
-            <li>Ensure that all projects are delivered on-time and within scope</li>
-            <li>Develop a detailed project plan to track progress</li>
-            <li>Report and escalate to management as needed</li>
-          </ul>
-          <b>Achievements</b>
-          <ul>
-            <li><b>Delivered nationwide WMS</b> integrated with ERP-like processes across <b>130 warehouses</b>.</li>
-            <li>Mentored and upskilled a team of <b>20+ developers</b> in key technologies.</li>
-          </ul>
+        <h2 id="h-exp">Professional Experiences</h2>
+
+        <div class="timeline">
+          <!-- Primesoft -->
+          <div class="company">
+            <span class="marker" aria-hidden="true"></span>
+            <h3><span data-en="Project Manager" data-th="Project Manager">Project Manager</span> <span class="meta-line" data-en="— 2023–Present" data-th="— 2023–ปัจจุบัน">— 2023–Present</span></h3>
+            <div class="meta-line" data-en="Primesoft International Company Limited (Software House)" data-th="Primesoft International Company Limited (Software House)">Primesoft International Company Limited (Software House)</div>
+            <ul>
+              <li data-en="Coordinate internal resources and third parties/vendors for the flawless execution of projects" data-th="ประสานงานทรัพยากรภายในและผู้รับเหมาภายนอกเพื่อให้ดำเนินโครงการได้อย่างราบรื่น">Coordinate internal resources and third parties/vendors for the flawless execution of projects</li>
+              <li data-en="Ensure that all projects are delivered on-time and within scope" data-th="ควบคุมให้โครงการส่งมอบตรงเวลาและอยู่ในขอบเขต">Ensure that all projects are delivered on-time and within scope</li>
+              <li data-en="Develop a detailed project plan to track progress" data-th="วางแผนโครงการอย่างละเอียดเพื่อติดตามความคืบหน้า">Develop a detailed project plan to track progress</li>
+              <li data-en="Report and escalate to management as needed" data-th="รายงานและส่งต่อประเด็นสำคัญให้ผู้บริหารตามความจำเป็น">Report and escalate to management as needed</li>
+            </ul>
+            <div class="achv">
+              <b data-en="Achievements" data-th="ผลงานเด่น">Achievements</b>
+              <ul>
+                <li data-en="Delivered nationwide WMS integrated with ERP-like processes across 130 warehouses." data-th="ส่งมอบระบบ WMS เชื่อมโยงกระบวนการ ERP‑like ครอบคลุม 130 คลังสินค้า ทั่วประเทศ">Delivered nationwide WMS integrated with ERP-like processes across 130 warehouses.</li>
+                <li data-en="Mentored and upskilled a team of 20+ developers in key technologies." data-th="โค้ชและยกระดับทีมพัฒนา 20+ คนในเทคโนโลยีสำคัญ">Mentored and upskilled a team of 20+ developers in key technologies.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Defense Me -->
+          <div class="company">
+            <span class="marker" aria-hidden="true"></span>
+            <h3><span data-en="Technical Lead" data-th="Technical Lead">Technical Lead</span> <span class="meta-line" data-en="— 2022–2023" data-th="— 2022–2023">— 2022–2023</span></h3>
+            <div class="meta-line" data-en="Defense Me Co., Ltd. (Logistics Platform)" data-th="Defense Me Co., Ltd. (Logistics Platform)">Defense Me Co., Ltd. (Logistics Platform)</div>
+            <ul>
+              <li data-en="Led Software Engineering, BA, Architecture, QA, and UX/UI teams to deliver roadmap." data-th="ดูแลทีม Software Engineering, BA, Architecture, QA และ UX/UI เพื่อส่งมอบตาม Roadmap">Led Software Engineering, BA, Architecture, QA, and UX/UI teams to deliver roadmap.</li>
+              <li data-en="Supported execution against plan and baseline quality with PM/Business team." data-th="สนับสนุนการดำเนินงานตามแผนและคุณภาพร่วมกับทีม PM/Business">Supported execution against plan and baseline quality with PM/Business team.</li>
+              <li data-en="Evaluated team performance to meet company standards." data-th="ประเมินผลงานทีมให้เป็นไปตามมาตรฐานของบริษัท">Evaluated team performance to meet company standards.</li>
+            </ul>
+            <div class="achv">
+              <b data-en="Achievements" data-th="ผลงานเด่น">Achievements</b>
+              <ul>
+                <li data-en="Launched a logistics platform for two factories; improved release cadence via CI/CD." data-th="เปิดใช้งานแพลตฟอร์มโลจิสติกส์ให้โรงงาน 2 แห่ง; ปรับรอบการปล่อยเวอร์ชันให้ถี่ขึ้นด้วย CI/CD">Launched a logistics platform for two factories; improved release cadence via CI/CD.</li>
+                <li data-en="Wrote SQL/PLSQL reporting and optimized queries for operational dashboards." data-th="พัฒนา SQL/PLSQL สำหรับรายงาน และปรับปรุง Query เพื่อแดชบอร์ดปฏิบัติการ">Wrote SQL/PLSQL reporting and optimized queries for operational dashboards.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- CANS -->
+          <div class="company">
+            <span class="marker" aria-hidden="true"></span>
+            <h3><span data-en="Technical Project Manager" data-th="Technical Project Manager">Technical Project Manager</span> <span class="meta-line" data-en="— 2022–2021" data-th="— 2022–2021">— 2022–2021</span></h3>
+            <div class="meta-line" data-en="CANS Communication Co., Ltd. (Communication Platform)" data-th="CANS Communication Co., Ltd. (Communication Platform)">CANS Communication Co., Ltd. (Communication Platform)</div>
+            <ul>
+              <li data-en="Determined scope & objectives; clarified requirements with detailed briefs." data-th="กำหนดขอบเขต/วัตถุประสงค์ และสรุปความต้องการอย่างเป็นระบบ">Determined scope & objectives; clarified requirements with detailed briefs.</li>
+              <li data-en="Managed schedules & work plans; provided ongoing stakeholder updates." data-th="บริหารตารางงาน/แผนงาน และอัปเดตผู้มีส่วนได้ส่วนเสียอย่างต่อเนื่อง">Managed schedules & work plans; provided ongoing stakeholder updates.</li>
+              <li data-en="Monitored progress and adjusted when needed." data-th="ติดตามความคืบหน้าและปรับแผนเมื่อจำเป็น">Monitored progress and adjusted when needed.</li>
+            </ul>
+            <div class="achv">
+              <b data-en="Achievements" data-th="ผลงานเด่น">Achievements</b>
+              <ul>
+                <li data-en="Delivered an enterprise communication platform for a major Thai bank; enhanced customer channels." data-th="ส่งมอบระบบสื่อสารระดับองค์กรให้ธนาคารพาณิชย์รายใหญ่; ยกระดับช่องทางลูกค้า">Delivered an enterprise communication platform for a major Thai bank; enhanced customer channels.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Soft Square -->
+          <div class="company">
+            <span class="marker" aria-hidden="true"></span>
+            <h3><span data-en="System Analyst" data-th="System Analyst">System Analyst</span> <span class="meta-line" data-en="— 2015–2021" data-th="— 2015–2021">— 2015–2021</span></h3>
+            <div class="meta-line" data-en="Soft Square Group of Companies (Software House)" data-th="Soft Square Group of Companies (Software House)">Soft Square Group of Companies (Software House)</div>
+            <ul>
+              <li data-en="Analyzed requirements, designed application/system architecture and database models." data-th="วิเคราะห์ความต้องการ ออกแบบสถาปัตยกรรมระบบ/แอป และโมเดลฐานข้อมูล">Analyzed requirements, designed application/system architecture and database models.</li>
+              <li data-en="Collaborated with dev teams to implement features and conduct system/acceptance tests." data-th="ทำงานร่วมกับทีมพัฒนาเพื่อพัฒนาฟีเจอร์ และทดสอบระบบ/การยอมรับงาน">Collaborated with dev teams to implement features and conduct system/acceptance tests.</li>
+            </ul>
+            <div class="achv">
+              <b data-en="Achievements" data-th="ผลงานเด่น">Achievements</b>
+              <ul>
+                <li data-en="Supported multiple enterprise implementations with consistent on-time delivery." data-th="สนับสนุนการนำระบบขึ้นใช้งานหลายโครงการระดับองค์กร ส่งมอบตรงเวลาต่อเนื่อง">Supported multiple enterprise implementations with consistent on-time delivery.</li>
+              </ul>
+            </div>
+          </div>
+
         </div>
 
-        <div class="job">
-          <h3>Technical Lead — 2022–2023</h3>
-          <small class="meta">Defense Me Co., Ltd. (Logistics Platform)</small>
-          <ul>
-            <li>Led Software Engineering, BA, Architecture, QA, and UX/UI teams to deliver roadmap.</li>
-            <li>Supported execution against plan and baseline quality with PM/Business team.</li>
-            <li>Evaluated team performance to meet company standards.</li>
-          </ul>
-          <b>Achievements</b>
-          <ul>
-            <li>Launched a logistics platform for two factories; improved release cadence via CI/CD.</li>
-            <li>Wrote SQL/PLSQL reporting and optimized queries for operational dashboards.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <h3>Technical Project Manager — 2022–2021</h3>
-          <small class="meta">CANS Communication Co., Ltd. (Communication Platform)</small>
-          <ul>
-            <li>Determined scope & objectives; clarified requirements with detailed briefs.</li>
-            <li>Managed schedules & work plans; provided ongoing stakeholder updates.</li>
-            <li>Monitored progress and adjusted when needed.</li>
-          </ul>
-          <b>Achievements</b>
-          <ul>
-            <li>Delivered an enterprise communication platform for a major Thai bank; enhanced customer channels.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <h3>System Analyst — 2015–2021</h3>
-          <small class="meta">Soft Square Group of Companies (Software House)</small>
-          <ul>
-            <li>Analyzed requirements, designed application/system architecture and database models.</li>
-            <li>Collaborated with dev teams to implement features and conduct system/acceptance tests.</li>
-          </ul>
-        </div>
       </section>
 
-      <section id="salary">
-        <h2>Salary Expectation</h2>
-        <p class="salary">85,000 THB <span class="meta">(Negotiable)</span></p>
-        <p class="meta">ตำแหน่งประกาศคือ Programmer/Full Stack (ฐาน .NET) แต่มีประสบการณ์ 9+ ปีพร้อมบทบาท Lead/PM · ทักษะ Java/SQL/Oracle + เอกสาร/กระบวนการ ช่วยให้เข้าช่วงบนของตลาด</p>
-      </section>
     </main>
 
     <aside class="sidebar">
       <nav class="toc" id="toc">
-        <h4>ในหน้านี้</h4>
-        <a href="#overview">Overview</a>
-        <a href="#summary">Overview (EN)</a>
-        <a href="#personal">Personal Detail</a>
-        <a href="#skills">Skills</a>
-        <a href="#soft">Soft Skills</a>
-        <a href="#exp">Professional Experiences</a>
-        <a href="#salary">Salary</a>
+        <h4 id="toc-title">On this page</h4>
+        <a id="toc-overview" href="#overview">Overview</a>
+        <a id="toc-personal" href="#personal">Personal Detail</a>
+        <a id="toc-core" href="#core">Core Experiences</a>
+        <a id="toc-tech" href="#tech">Technical Skills</a>
+        <a id="toc-soft" href="#soft">Soft Skills</a>
+        <a id="toc-exp" href="#exp">Professional Experiences</a>
       </nav>
     </aside>
   </div>
 
   <script>
+    // TOC active state
     const sections = [...document.querySelectorAll('main section')];
     const links = [...document.querySelectorAll('#toc a')];
     const map = new Map(sections.map(s => [s.id, links.find(a => a.getAttribute('href') === '#' + s.id)]));
@@ -245,6 +316,95 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px', threshold: 0.01 });
     sections.forEach(s => obs.observe(s));
+
+    // i18n
+    const i18nText = {
+      en: {
+        nav_overview:"Overview", nav_personal:"Personal", nav_core:"Core Experiences", nav_tech:"Technical Skills", nav_soft:"Soft Skills", nav_exp:"Experience",
+        h_overview:"Overview", h_personal:"Personal Detail", h_core:"Core Experiences", h_tech:"Technical Skills", h_soft:"Soft Skills", h_exp:"Professional Experiences",
+        k_desired:"Desired Job", k_exp:"Experience", k_loc:"Location", k_lang:"Languages",
+        toc_title:"On this page", toc_overview:"Overview", toc_personal:"Personal Detail", toc_core:"Core Experiences", toc_tech:"Technical Skills", toc_soft:"Soft Skills", toc_exp:"Professional Experiences",
+        show_en:true
+      },
+      th: {
+        nav_overview:"ภาพรวม", nav_personal:"ข้อมูลส่วนตัว", nav_core:"ประสบการณ์แกนหลัก", nav_tech:"ทักษะเทคนิค", nav_soft:"ทักษะอ่อน", nav_exp:"ประสบการณ์",
+        h_overview:"ภาพรวม", h_personal:"ข้อมูลส่วนตัว", h_core:"ประสบการณ์แกนหลัก", h_tech:"ทักษะเทคนิค", h_soft:"ทักษะอ่อน", h_exp:"ประสบการณ์การทำงาน",
+        k_desired:"ตำแหน่งที่ต้องการ", k_exp:"ประสบการณ์", k_loc:"ที่ตั้ง", k_lang:"ภาษา",
+        toc_title:"สารบัญหน้านี้", toc_overview:"ภาพรวม", toc_personal:"ข้อมูลส่วนตัว", toc_core:"ประสบการณ์แกนหลัก", toc_tech:"ทักษะเทคนิค", toc_soft:"ทักษะอ่อน", toc_exp:"ประสบการณ์การทำงาน",
+        show_en:false
+      }
+    };
+    const el = {
+      nav_overview: document.getElementById('nav-overview'),
+      nav_personal: document.getElementById('nav-personal'),
+      nav_core: document.getElementById('nav-core'),
+      nav_tech: document.getElementById('nav-tech'),
+      nav_soft: document.getElementById('nav-soft'),
+      nav_exp: document.getElementById('nav-exp'),
+      h_overview: document.getElementById('h-overview'),
+      h_personal: document.getElementById('h-personal'),
+      h_core: document.getElementById('h-core'),
+      h_tech: document.getElementById('h-tech'),
+      h_soft: document.getElementById('h-soft'),
+      h_exp: document.getElementById('h-exp'),
+      k_desired: document.getElementById('k-desired'),
+      k_exp: document.getElementById('k-exp'),
+      k_loc: document.getElementById('k-loc'),
+      k_lang: document.getElementById('k-lang'),
+      toc_title: document.getElementById('toc-title'),
+      toc_overview: document.getElementById('toc-overview'),
+      toc_personal: document.getElementById('toc-personal'),
+      toc_core: document.getElementById('toc-core'),
+      toc_tech: document.getElementById('toc-tech'),
+      toc_soft: document.getElementById('toc-soft'),
+      toc_exp: document.getElementById('toc-exp'),
+      overview_en: document.getElementById('overview-en'),
+      overview_th: document.getElementById('overview-th'),
+      btnEN: document.getElementById('btnEN'),
+      btnTH: document.getElementById('btnTH'),
+    };
+    function swapLangAttrs(showEN){
+      document.querySelectorAll('[data-en]').forEach(node=>{
+        const txt = showEN ? node.getAttribute('data-en') : node.getAttribute('data-th');
+        if(txt !== null){ node.textContent = txt; }
+      });
+      el.overview_en.style.display = showEN ? '' : 'none';
+      el.overview_th.style.display = showEN ? 'none' : '';
+    }
+    function setLang(lang){
+      const t = i18nText[lang];
+      el.nav_overview.textContent=t.nav_overview;
+      el.nav_personal.textContent=t.nav_personal;
+      el.nav_core.textContent=t.nav_core;
+      el.nav_tech.textContent=t.nav_tech;
+      el.nav_soft.textContent=t.nav_soft;
+      el.nav_exp.textContent=t.nav_exp;
+      el.h_overview.textContent=t.h_overview;
+      el.h_personal.textContent=t.h_personal;
+      el.h_core.textContent=t.h_core;
+      el.h_tech.textContent=t.h_tech;
+      el.h_soft.textContent=t.h_soft;
+      el.h_exp.textContent=t.h_exp;
+      el.k_desired.textContent=t.k_desired;
+      el.k_exp.textContent=t.k_exp;
+      el.k_loc.textContent=t.k_loc;
+      el.k_lang.textContent=t.k_lang;
+      el.toc_title.textContent=t.toc_title;
+      el.toc_overview.textContent=t.toc_overview;
+      el.toc_personal.textContent=t.toc_personal;
+      el.toc_core.textContent=t.toc_core;
+      el.toc_tech.textContent=t.toc_tech;
+      el.toc_soft.textContent=t.toc_soft;
+      el.toc_exp.textContent=t.toc_exp;
+      swapLangAttrs(t.show_en);
+      document.documentElement.lang = lang;
+      el.btnEN.classList.toggle('active', lang==='en');
+      el.btnTH.classList.toggle('active', lang==='th');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    el.btnEN.addEventListener('click', ()=>setLang('en'));
+    el.btnTH.addEventListener('click', ()=>setLang('th'));
+    setLang('en');
   </script>
 </body>
 </html>
